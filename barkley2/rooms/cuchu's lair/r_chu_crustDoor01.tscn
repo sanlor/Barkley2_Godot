@@ -14,12 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://c4roiv72yuhwf" path="res://barkley2/assets/b2_original/images/merged/s_doorlight_lr.png" id="14_58s82"]
 [ext_resource type="PackedScene" uid="uid://pc1rncygg630" path="res://barkley2/scenes/Objects/_debug/oDougBeach.tscn" id="14_lqm6w"]
 [ext_resource type="Texture2D" uid="uid://crorsvokjs0k3" path="res://barkley2/assets/b2_original/images/merged/s_doorlight_ud.png" id="15_0gleq"]
-[ext_resource type="Script" uid="uid://b03mmdxquruog" path="res://barkley2/scenes/Objects/_debug/oDougBeach.gd" id="15_j565w"]
 [ext_resource type="Script" uid="uid://brqjwvhoi8eux" path="res://barkley2/resources/B2_Cinema/B2_Script_Legacy.gd" id="16_vf5p6"]
 [ext_resource type="Script" uid="uid://cfuqh2kvag8tk" path="res://barkley2/scenes/Objects/o_cinema.gd" id="17_p4d0c"]
 [ext_resource type="PackedScene" uid="uid://b853315o1wese" path="res://barkley2/scenes/Objects/_interactiveActor/_cuchulainsLair/Crustacea/o_chu_cyberspear.tscn" id="18_cqd2r"]
 [ext_resource type="Texture2D" uid="uid://cb450gipxy07q" path="res://barkley2/assets/b2_original/images/merged/s_cyberspearPieces01.png" id="19_786yx"]
-[ext_resource type="Script" uid="uid://cktt7cj3xpv5" path="res://barkley2/scenes/Objects/_interactiveActor/_cuchulainsLair/Crustacea/o_chu_cyberspear.gd" id="20_58s82"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_kbvrt"]
 vertices = PackedVector2Array(326, 262, 10, 262, 10, 234, 106, 234, 326, 122, 106, 122)
@@ -3441,9 +3439,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="r_chu_crustDoor01" type="NavigationRegion2D" unique_id=580800643]
+[node name="r_chu_crustDoor01" type="NavigationRegion2D" unique_id=580800643 node_paths=PackedStringArray("reference_layer")]
 navigation_polygon = SubResource("NavigationPolygon_kbvrt")
 script = ExtResource("1_c4gmc")
+reference_layer = [NodePath("layer 10"), NodePath("layer -1999999"), NodePath("layer - wading")]
 is_interior = true
 camera_bound_to_map = true
 
@@ -3486,6 +3485,7 @@ tile_set = ExtResource("8_c4gmc")
 position = Vector2(0, 224)
 scale = Vector2(1, 1.5)
 sprite_frames = SubResource("SpriteFrames_0gleq")
+frame = 0
 teleport_destination = "r_chu_vestibule01, 424, 240"
 metadata/code = "RoomXY(r_chu_vestibule01, 424, 240);"
 metadata/inst_name = "inst_E475A32C"
@@ -3497,14 +3497,9 @@ metadata/code = ""
 metadata/inst_name = "inst_4EAAD7C3"
 metadata/scale = Vector2(1, 1)
 
-[node name="oDougBeach" type="CharacterBody2D" parent="." unique_id=35916634 node_paths=PackedStringArray("mouse_detection_area", "ActorAnim", "ActorCol") instance=ExtResource("14_lqm6w")]
+[node name="oDougBeach" parent="." unique_id=35916634 instance=ExtResource("14_lqm6w")]
 position = Vector2(304, 160)
-script = ExtResource("15_j565w")
-mouse_detection_area = NodePath("ActorInteract")
 cutscene_script = SubResource("Resource_p1gej")
-ActorAnim = NodePath("ActorAnim")
-ActorCol = NodePath("ActorCol")
-can_move_around = false
 metadata/code = ""
 metadata/inst_name = "inst_350F5F33"
 metadata/scale = Vector2(1, 1)
@@ -3541,12 +3536,9 @@ metadata/code = ""
 metadata/inst_name = "inst_35AE4A24"
 metadata/scale = Vector2(1, 1)
 
-[node name="o_chu_cyberspear" type="AnimatedSprite2D" parent="." unique_id=672085332 instance=ExtResource("18_cqd2r")]
-z_index = 10
+[node name="o_chu_cyberspear" parent="." unique_id=672085332 instance=ExtResource("18_cqd2r")]
 position = Vector2(128, 160)
 sprite_frames = SubResource("SpriteFrames_q1y3g")
-frame = 4
-script = ExtResource("20_58s82")
 metadata/code = ""
 metadata/inst_name = "inst_8600334B"
 metadata/scale = Vector2(1, 1)
