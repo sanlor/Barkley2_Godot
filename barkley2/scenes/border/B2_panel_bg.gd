@@ -47,7 +47,7 @@ var my_seed 			:= hash( "placeholder" ) # hash( randi() )
 
 @export_category("Sizing")
 @export var resize := false:
-	set(a):
+	set(_a):
 		queue_redraw()
 		
 @export var border_size := Vector2(50,50) : 

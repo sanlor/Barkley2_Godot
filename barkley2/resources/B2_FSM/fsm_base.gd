@@ -2,7 +2,7 @@
 @icon("uid://car41rhwx5kxu")
 extends Node
 class_name B2_FSM
-## Base class for all FSM states, used in B2_AI.
+## Base class for all FSM states, used in B2_AI. Used to dictate the AI's behaviour.
 ## @tutorial(): https://www.youtube.com/watch?v=ow_Lum-Agbs
 
 const TIME_DECREASE := 1.0
@@ -55,9 +55,9 @@ func register_enemy_actor( _enemy_actor : B2_CombatActor ) -> void:
 
 ## AI Entered a new state.
 func enter() -> void:
-	if not my_ai: 			my_ai 			= get_parent()
-	if not my_actor: 		breakpoint
-	if not enemy_actor:		enemy_actor		= B2_CManager.o_hoopz 
+	if not my_actor: 		breakpoint								# Make sure that 'my_actor' is always set.
+	if not my_ai: 			my_ai 		= my_actor.actor_ai			# If 'my_ai' not set, try to set it
+	if not enemy_actor:		enemy_actor	= B2_CManager.o_hoopz 
 
 ## AI exited a state.
 func exit() -> void:

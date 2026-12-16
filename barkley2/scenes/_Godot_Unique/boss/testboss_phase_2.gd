@@ -1,0 +1,1 @@
+extends B2_AI_Enemy_TestBoss

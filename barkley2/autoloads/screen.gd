@@ -48,6 +48,9 @@ var title_screen_file := "res://barkley2/rooms/r_title.tscn"
 @onready var trail 			:= $trail
 @onready var o_hud			: B2_Hud = $o_hud
 
+## INFO Debug stuff
+const DEBUG_DISABLE_PAUSE := true # Debugly disable pause action if you lose window focus.
+
 var max_trail 		:= 6 # 3 is pretty cool
 var mouse_offset 	:= Vector2.ZERO
 
@@ -396,6 +399,10 @@ func _process(_delta: float) -> void:
 
 func _notification(what: int) -> void: ## Pause game when the windows loses focus
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if DEBUG_DISABLE_PAUSE:
+			push_warning("DEBUG: 'DEBUG_DISABLE_PAUSE' is set to true, so losing window focus does not pause the game.")
+			return
+			
 		if can_pause and not is_paused:
 			show_pause_menu() ## DEBUG
 

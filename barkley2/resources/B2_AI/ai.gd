@@ -1,10 +1,24 @@
 ## Base class for all AIs.
 # Contains some interfaces for a AI or the player to communicate to the Actor.
+
 @abstract
 @icon("uid://doli655kh53ie")
 extends Node2D
 class_name B2_AI
 
+## NOTE I Keep forgeting how I made this system. 16/12/26
+# It should be like this, idiot:
+# B2_Combat_Actor
+# ---- B2_AI
+# -------- B2_FSM
+# -------- B2_FSM
+# -------- B2_FSM
+# ---- B2_AI_2
+# -------- B2_FSM
+# -------- B2_FSM
+# -------- B2_FSM
+
+# Non jokey links:
 # https://shaggydev.com/2023/10/08/godot-4-state-machines/
 # https://www.sandromaglione.com/articles/how-to-implement-state-machine-pattern-in-godot
 # https://gdscript.com/solutions/godot-state-machine/

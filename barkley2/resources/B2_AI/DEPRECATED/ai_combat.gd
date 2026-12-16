@@ -1,5 +1,7 @@
+@abstract
 extends B2_AI
 class_name B2_AI_Combat
+## @deprecated: Use [B2_FSM_*] instead.
 
 var is_disabled := false
 

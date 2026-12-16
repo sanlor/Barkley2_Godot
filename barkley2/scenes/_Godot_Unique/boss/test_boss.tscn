@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://2ic7axqc0rkb"]
 
 [ext_resource type="Script" uid="uid://cnq7rdyd10n6y" path="res://barkley2/scenes/_Godot_Unique/boss/roaring.gd" id="1_44qf2"]
-[ext_resource type="Script" uid="uid://cfxucydrvtfvi" path="res://barkley2/resources/B2_AI/ai_player.gd" id="2_44qf2"]
 [ext_resource type="Script" uid="uid://bjvxvbk26rsxa" path="res://barkley2/resources/B2_Enemies/enemy_data.gd" id="2_55dh1"]
 [ext_resource type="Texture2D" uid="uid://caceqsm4iapro" path="res://barkley2/assets/b2_original/images/merged/s_catfish_blood.png" id="2_au5vn"]
 [ext_resource type="Script" uid="uid://c37s6nxxyegmw" path="res://barkley2/resources/B2_AI/ai_dummy.gd" id="2_bxrsd"]
 [ext_resource type="Material" uid="uid://lwbweh0b2aa0" path="res://barkley2/shaders/particles/catfish_small_blood.tres" id="3_bxrsd"]
 [ext_resource type="SpriteFrames" uid="uid://bjsmmt4i3i3oq" path="res://barkley2/resources/misc/roaring_knight/roaring_sprite_frames.tres" id="3_xre7n"]
+[ext_resource type="Script" uid="uid://e1ppe7r04a4q" path="res://barkley2/scenes/_Godot_Unique/boss/testboss_phase_1.gd" id="4_72jjr"]
+[ext_resource type="Script" uid="uid://c462tqotcvtw6" path="res://barkley2/resources/B2_FSM/fsm_keep_distance.gd" id="5_n7awi"]
 [ext_resource type="Script" uid="uid://c6jcgil7eunbg" path="res://barkley2/scenes/_Godot_Unique/boss/trail_spawner.gd" id="5_xre7n"]
+[ext_resource type="Script" uid="uid://ckyo3v18b8a6l" path="res://barkley2/scenes/_Godot_Unique/boss/testboss_phase_2.gd" id="6_4prpl"]
+[ext_resource type="Script" uid="uid://dtd0nsyfqlkl1" path="res://barkley2/scenes/_Godot_Unique/boss/testboss_phase_3.gd" id="7_2inii"]
 [ext_resource type="Script" uid="uid://dvaegwkcitlua" path="res://barkley2/resources/B2_AnimatedSprite2D/animated_sprite.gd" id="14_bsl5j"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_44qf2"]
@@ -63,23 +66,30 @@ ActorAudioPlayer = NodePath("ActorAudioPlayer")
 ActorNav = NodePath("ActorNav")
 ActorCol = NodePath("ActorCol")
 print_ai_changes = true
-actor_ai = NodePath("B2_AI_Dummy")
+actor_ai = NodePath("Phase_1")
 metadata/_custom_type_script = "uid://d2vrkq1oq4okj"
-
-[node name="B2_AI_Player" type="Node2D" parent="." unique_id=275332004]
-script = ExtResource("2_44qf2")
-force_player_control = true
-metadata/_custom_type_script = "uid://cfxucydrvtfvi"
 
 [node name="B2_AI_Dummy" type="Node2D" parent="." unique_id=1907324525]
 script = ExtResource("2_bxrsd")
 metadata/_custom_type_script = "uid://c37s6nxxyegmw"
 
-[node name="Phase_1" type="Node" parent="." unique_id=331053796]
+[node name="Phase_1" type="Node2D" parent="." unique_id=1088983851]
+script = ExtResource("4_72jjr")
+metadata/_custom_type_script = "uid://coocl6akt44q4"
 
-[node name="Phase_2" type="Node" parent="." unique_id=455363405]
+[node name="B2_FSM_Keep_Distance" type="Node" parent="Phase_1" unique_id=1391363684]
+script = ExtResource("5_n7awi")
+next_action_timer = 0.0
+always_face_the_enemy = true
+metadata/_custom_type_script = "uid://c462tqotcvtw6"
 
-[node name="Phase_3" type="Node" parent="." unique_id=138093801]
+[node name="Phase_2" type="Node2D" parent="." unique_id=1907181738]
+script = ExtResource("6_4prpl")
+metadata/_custom_type_script = "uid://coocl6akt44q4"
+
+[node name="Phase_3" type="Node2D" parent="." unique_id=889486086]
+script = ExtResource("7_2inii")
+metadata/_custom_type_script = "uid://coocl6akt44q4"
 
 [node name="ActorAnim" type="AnimatedSprite2D" parent="." unique_id=1553484299]
 sprite_frames = ExtResource("3_xre7n")

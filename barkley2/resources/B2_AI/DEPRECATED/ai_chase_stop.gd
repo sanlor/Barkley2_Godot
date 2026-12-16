@@ -1,5 +1,7 @@
+@abstract
 extends B2_AI_Chase
 class_name B2_AI_Chase_Stop
+## @deprecated: Use [B2_FSM_*] instead.
 
 @export var look_sfx := "explosiverat_stopandlook"
 

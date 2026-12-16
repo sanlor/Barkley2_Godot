@@ -1,18 +1,28 @@
-## Actor get near the target, but not so near
+## Actor gets near the target, but not so near. Try to be at a certain distance from the target.
 @icon("uid://cu0ttnwa0ykoc")
 extends B2_FSM
 class_name B2_FSM_Keep_Distance
 
 @export_category("Setup")
-@export var enemy_desired_distance	 		:= 64.0
-@export var next_action_timer				:= 6.0
-@export var next_action_timer_variation 	:= 4.0 # Add a modifier to the 'next_action_timer' -> next_action_timer + randf_range( 0.0, next_action_timer_variation )
+@export var enemy_desired_distance	 		:= 64.0		# Distance in pixels
+@export var next_action_timer				:= 6.0 : 	# Set to 0.0 to disable state change
+	set(t): 
+		next_action_timer = clampf(t, 0.0, INF) 		# Make sure that the value is always positive
+@export var next_action_timer_variation 	:= 4.0 		# Add a modifier to the 'next_action_timer' -> next_action_timer + randf_range( 0.0, next_action_timer_variation )
 @export var next_action_state 				: B2_FSM
 
 var timer : Timer
 
 func _ready() -> void:
-	assert(next_action_state)
+	super()
+	await get_tree().physics_frame
+	
+	assert(my_actor, "'my_actor' not set. Weird isn't it?")
+	
+	if next_action_timer > 0.0:
+		assert(next_action_state, "Next FSM action not set for %s. Check this." % my_actor.name)
+	else:
+		push_warning("%s - %s: 'next_action_timer' is set to 0.0. State of this AI will not change." % [my_actor.name, name])
 
 func enter() -> void:
 	super()

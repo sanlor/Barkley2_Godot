@@ -59,7 +59,7 @@ var velocity			:= Vector2.ZERO
 ## Sets the actor AI. Hoopz should use a special "player" AI that handles user inputs.
 @export_category("A.I") ## Artificial... Inteligence... -Neil Breen
 @export var print_ai_changes 	:= false
-@export var actor_ai 			: B2_AI :
+@export var actor_ai 			: B2_AI : # This actor's current AI.
 	set(ai):
 		if ai:
 			if print_ai_changes:

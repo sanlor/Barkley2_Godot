@@ -6,6 +6,7 @@ var time 			:= 0.0
 var sprite_wave 	:= 0.0
 
 func _ready() -> void:
+	super()
 	# Anim test
 	cinema_playset("spr_roaringknight_idle")
 	await get_tree().create_timer(3.0).timeout

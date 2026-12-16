@@ -29,7 +29,8 @@ func step() -> void:
 			breakpoint
 			get_parent().queue_free()
 		else:
-			push_error("%s: curr_STATE not set for actor %s! Picking the first one I see... Which iiiiiiis... %s." % [self.name, get_parent().name, get_children().front().name])
+			push_warning("%s: curr_STATE not set for actor %s! Picking the first one I see... Which iiiiiiis... %s." % [self.name, get_parent().name, get_children().front().name])
 			curr_STATE = get_children().front()
+			assert( curr_STATE, "Could not guess the expected FSM. Fuck.")
 	
 	if debug_visualization: queue_redraw()

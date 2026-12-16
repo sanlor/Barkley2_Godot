@@ -1,5 +1,7 @@
+@abstract
 extends B2_AI_Wander
 class_name B2_AI_Wander_Normal
+## @deprecated: Use [B2_FSM_*] instead.
 
 @export var time_to_new_wander_target	:= 5.0
 @export var distance_to_wander_target 	:= 10.0
@@ -27,8 +29,8 @@ func step() -> void:
 		if actor.is_changing_states:
 			return
 			
-		if actor.curr_MODE != B2_EnemyCombatActor.MODE.INACTIVE:
-			return
+		#if actor.curr_MODE != B2_EnemyCombatActor.MODE.INACTIVE:
+		#	return
 			
 		## DEBUG
 		if actor.global_position.distance_to( wander_target_pos ) < distance_to_wander_target:
