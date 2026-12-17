@@ -9,7 +9,7 @@ const ENABLE_FREE_FFWD := false
 const ENABLE_CINEMASPOT := false
 
 # show debug pathfind path
-const PATHFIND_SHOW := false
+#const PATHFIND_SHOW := true # Disabled since 
 
 # show the way the actor is facing
 const ENABLE_MOVEMENT_VECTOR_VISUALIZE := false
@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	if ENABLE_FREE_FFWD: 					print_rich("[color=red]B2_Debug: ENABLE_FREE_FFWD[/color]")
 	if ENABLE_CINEMASPOT: 					print_rich("[color=red]B2_Debug: ENABLE_CINEMASPOT[/color]")
-	if PATHFIND_SHOW: 						print_rich("[color=red]B2_Debug: PATHFIND_SHOW[/color]")
+	#if PATHFIND_SHOW: 						print_rich("[color=red]B2_Debug: PATHFIND_SHOW[/color]")
 	if ENABLE_MOVEMENT_VECTOR_VISUALIZE: 	print_rich("[color=red]B2_Debug: ENABLE_MOVEMENT_VECTOR_VISUALIZE[/color]")
 	if WARN_INVALID_CHECKS : 				print_rich("[color=red]B2_Debug: WARN_INVALID_CHECKS [/color]")
 

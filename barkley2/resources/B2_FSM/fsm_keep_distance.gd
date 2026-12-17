@@ -34,14 +34,15 @@ func _trigger_timer() -> void:
 
 func step() -> void:
 	if _has_enemy_actor():
-		var ActorNav := my_actor.ActorNav as NavigationAgent2D
-		var target := B2_CManager.o_hoopz
-		var distanced_target := target.global_position + target.global_position.direction_to( my_actor.global_position ) * enemy_desired_distance
+		var ActorNav 			:= my_actor.ActorNav as NavigationAgent2D
+		var target 				:= B2_CManager.o_hoopz
+		var distanced_target 	:= target.global_position + target.global_position.direction_to( my_actor.global_position ) * enemy_desired_distance
 		
 		## Avoid vibrating while trying to reach the target distance
 		if distanced_target.distance_squared_to( my_actor.global_position ) > 16.0:
 			ActorNav.set_target_position( distanced_target )
 			my_actor.curr_input = my_actor.global_position.direction_to( ActorNav.get_next_path_position() )
+			#print( ActorNav.get_next_path_position() )
 		else:
 			my_actor.curr_input = Vector2.ZERO
 		

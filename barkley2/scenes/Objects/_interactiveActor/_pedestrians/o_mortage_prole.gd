@@ -122,7 +122,7 @@ func _setup_actor():
 		ActorNav.path_desired_distance 			= path_desired_distance
 		ActorNav.target_desired_distance 		= target_desired_distance
 		ActorNav.velocity_computed.connect( Callable(_on_velocity_computed) )
-		ActorNav.debug_enabled = B2_Debug.PATHFIND_SHOW
+		ActorNav.debug_enabled = true #B2_Debug.PATHFIND_SHOW
 	else:
 		push_error( "ActorNav is invalid for node %s." % name )
 	

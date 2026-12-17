@@ -210,7 +210,7 @@ func _normal_animation(_delta : float):
 	
 func _emote( type : String ) -> void:
 	var emote = O_EFFECT_EMOTEBUBBLE_EVENT.instantiate()
-	emote.type = "!"
+	emote.type = type
 	emote.position  = position + Vector2( 0, -20 )
 	add_sibling( emote )
 

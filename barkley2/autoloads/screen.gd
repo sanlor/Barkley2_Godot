@@ -49,7 +49,7 @@ var title_screen_file := "res://barkley2/rooms/r_title.tscn"
 @onready var o_hud			: B2_Hud = $o_hud
 
 ## INFO Debug stuff
-const DEBUG_DISABLE_PAUSE := true # Debugly disable pause action if you lose window focus.
+const DEBUG_DISABLE_PAUSE := true ## Debugly disable pause action if you lose window focus.
 
 var max_trail 		:= 6 # 3 is pretty cool
 var mouse_offset 	:= Vector2.ZERO
@@ -369,12 +369,12 @@ func _process(_delta: float) -> void:
 					
 		if Input.is_action_just_pressed("Note"):
 			if (not is_paused or is_notes_open) and is_instance_valid(B2_CManager.o_hoopz):
-				if is_map_open: # check for others open screens.
+				if is_map_open: 		# check for others open screens.
 					return
-				if is_quickmenu_open:
+				if is_quickmenu_open:	# check for others open screens.
 					return
 					
-				if is_notes_open:
+				if is_notes_open:		# close note screen if note screen is open.
 					hide_note_screen()
 				else:
 					if B2_Input.player_has_control: # Cannot open the menu if the player has no control.
@@ -397,8 +397,8 @@ func _process(_delta: float) -> void:
 					if B2_Input.player_has_control: # Cannot open the menu if the player has no control.
 						show_quickmenu_screen()
 
-func _notification(what: int) -> void: ## Pause game when the windows loses focus
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT: ## Pause game when the windows loses focus
 		if DEBUG_DISABLE_PAUSE:
 			push_warning("DEBUG: 'DEBUG_DISABLE_PAUSE' is set to true, so losing window focus does not pause the game.")
 			return
